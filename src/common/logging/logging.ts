@@ -22,11 +22,12 @@ export class LoggingInterceptor implements NestInterceptor {
     next: CallHandler<any>,
   ): Observable<any> {
     const request = context.switchToHttp().getRequest<Request>();
-    const { ip, method, originalUrl } = request;
+    // Query strings can contain credentials; log only the request path.
+    const { ip, method, path } = request;
     const userAgent = request.get('user-agent');
     const now = Date.now();
 
-    const logFormat = `${method} ${originalUrl} ${ip} ${userAgent}`;
+    const logFormat = `${method} ${path} ${ip} ${userAgent}`;
     return next.handle().pipe(
       tap({
         next: () => {
@@ -35,7 +36,7 @@ export class LoggingInterceptor implements NestInterceptor {
         error: (err) => {
           const errLogFormat = `${logFormat} ${Date.now() - now}ms ${
             err.name
-          }: ${err.message()}`;
+          }: ${err.message}`;
           err instanceof HttpException &&
           err.getStatus() < HttpStatus.INTERNAL_SERVER_ERROR
             ? this._logger.warn(errLogFormat)

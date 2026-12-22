@@ -10,9 +10,9 @@ import { validateOrReject } from 'class-validator';
 import { Observable, switchMap } from 'rxjs';
 
 @Injectable()
-export class ResponseValidationInterceptor<T extends object>
-  implements NestInterceptor<any, T>
-{
+export class ResponseValidationInterceptor<
+  T extends object,
+> implements NestInterceptor<any, T> {
   constructor(private readonly responseModel: new () => T) {}
 
   intercept(_: ExecutionContext, next: CallHandler): Observable<T> {

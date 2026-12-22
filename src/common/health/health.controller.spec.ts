@@ -10,7 +10,10 @@ describe('HealthController', () => {
       controllers: [HealthController],
       providers: [
         { provide: HealthCheckService, useValue: { check: jest.fn() } },
-        { provide: MongooseHealthIndicator, useValue: { pingCheck: jest.fn() } },
+        {
+          provide: MongooseHealthIndicator,
+          useValue: { pingCheck: jest.fn() },
+        },
       ],
     }).compile();
 

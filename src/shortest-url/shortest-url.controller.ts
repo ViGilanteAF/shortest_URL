@@ -24,12 +24,12 @@ import { ResponseValidationInterceptor } from '../common/validation/response-val
 import { CreateShortestUrlKeyResponse } from './create-shortest-url/create-shortest-url-key.response';
 import { CreateShortestUrlRequestBody } from './create-shortest-url/create-shortest-url.request';
 import { CreateShortestUrlsResponse } from './create-shortest-url/create-shortest-urls.response';
+import { GetShortestUrlsQuery } from './create-shortest-url/get-shortest-urls.request';
 import { RedirectOriginalUrlRequest } from './create-shortest-url/redirect-original-url.request';
 import { ShortestUrl } from './domain/shortest-url';
 import { CreateShortestUrlCommand } from './port/in/create-shortest-url-command';
 import { CreateShortestUrlUseCase } from './port/in/create-shortest-url.use-case';
 import { GetOriginalUrlUseCase } from './port/in/get-original-url.use-case';
-import { GetShortestUrlsQuery } from './port/in/get-shortest-urls.query';
 import { GetShortestUrlsUseCase } from './port/in/get-shortest-urls.use-case';
 
 @ApiTags('Shortest URL API')

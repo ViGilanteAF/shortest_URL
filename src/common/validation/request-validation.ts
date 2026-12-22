@@ -12,9 +12,9 @@ export class RequestValidationPipe extends ValidationPipe {
       stopAtFirstError: true,
       exceptionFactory: (errs: ValidationError[]) => {
         const errorMessages = errs.flatMap(({ constraints }) =>
-          Object.values(constraints!),
+          Object.values(constraints ?? {}),
         );
-        throw new BadRequestException(errorMessages[0]);
+        throw new BadRequestException(errorMessages[0] ?? '잘못된 요청입니다.');
       },
     });
   }

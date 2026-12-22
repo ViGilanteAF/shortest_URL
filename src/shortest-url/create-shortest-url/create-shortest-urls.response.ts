@@ -48,12 +48,12 @@ class CreateShortestUrlResponse {
 export class CreateShortestUrlsResponse {
   @ApiProperty({
     description: '단축 URL 목록',
-    type: [CreateShortestUrlsResponse],
+    type: [CreateShortestUrlResponse],
   })
   @Expose()
   @ValidateNested({ each: true })
-  @Type(() => CreateShortestUrlsResponse)
-  readonly shortestUrls: CreateShortestUrlsResponse[];
+  @Type(() => CreateShortestUrlResponse)
+  readonly shortestUrls: CreateShortestUrlResponse[];
 
   @ApiProperty({
     description: '단축 URL 전체 갯수',

@@ -44,14 +44,18 @@ describe('GetOriginalUrlServiceImpl', () => {
   });
 
   it('returns cached original url and increases visit count', async () => {
-    loadShortestUrlCachePort.findShortestUrlCache.mockResolvedValue(shortestUrl);
+    loadShortestUrlCachePort.findShortestUrlCache.mockResolvedValue(
+      shortestUrl,
+    );
 
     await expect(service.execute(shortestUrl.key)).resolves.toBe(
       shortestUrl.originalUrl,
     );
 
     expect(loadShortestUrlPort.findShortestUrlByKey).not.toHaveBeenCalled();
-    expect(createShortestUrlCachePort.createShortestUrlCache).not.toHaveBeenCalled();
+    expect(
+      createShortestUrlCachePort.createShortestUrlCache,
+    ).not.toHaveBeenCalled();
     expect(updateShortestUrlPort.increaseVisitCountByKey).toHaveBeenCalledWith(
       shortestUrl.key,
     );
@@ -68,9 +72,9 @@ describe('GetOriginalUrlServiceImpl', () => {
     expect(loadShortestUrlPort.findShortestUrlByKey).toHaveBeenCalledWith(
       shortestUrl.key,
     );
-    expect(createShortestUrlCachePort.createShortestUrlCache).toHaveBeenCalledWith(
-      shortestUrl,
-    );
+    expect(
+      createShortestUrlCachePort.createShortestUrlCache,
+    ).toHaveBeenCalledWith(shortestUrl);
     expect(updateShortestUrlPort.increaseVisitCountByKey).toHaveBeenCalledWith(
       shortestUrl.key,
     );
@@ -84,7 +88,11 @@ describe('GetOriginalUrlServiceImpl', () => {
       NotFoundException,
     );
 
-    expect(createShortestUrlCachePort.createShortestUrlCache).not.toHaveBeenCalled();
-    expect(updateShortestUrlPort.increaseVisitCountByKey).not.toHaveBeenCalled();
+    expect(
+      createShortestUrlCachePort.createShortestUrlCache,
+    ).not.toHaveBeenCalled();
+    expect(
+      updateShortestUrlPort.increaseVisitCountByKey,
+    ).not.toHaveBeenCalled();
   });
 });
